@@ -72,24 +72,24 @@ days.forEach(d => {
 <label class="status">Status <select id="status"><option value="todo">Not started</option><option value="doing">In progress</option><option value="done">Completed</option></select></label>
 <h2>Practical tasks</h2><ul class="tasks">${(d.tasks || []).map(t => `<li class="task"><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul>
 ${d.reflection ? `<h2>Reflect</h2><p class="reflect">${esc(d.reflection)}</p>` : ''}
-${d.body.trim() ? `<h2>What I learned</h2><div class="prose">${d.html}</div>` : ''}
-<h2>My private notes</h2><textarea id="notes" rows="8" placeholder="Markdown notes. Saved in this browser only."></textarea>
+${d.body.trim() ? `<h2>Day notes</h2><div class="prose">${d.html}</div>` : ''}
+<h2>Your private notes</h2><textarea id="notes" rows="8" placeholder="Markdown notes. Saved in this browser only."></textarea>
 <p><button class="btn ghost" id="dl" type="button">Download notes (.md)</button></p>
 <nav class="pager">${prev ? `<a href="/day/${prev.day}">&larr; Day ${prev.day}</a>` : '<span></span>'}${next ? `<a href="/day/${next.day}">Day ${next.day} &rarr;</a>` : ''}</nav></article>`, '/roadmap'));
 });
 
 // Projects
-write('projects/index.html', layout('Projects', `<h1>Projects</h1><p class="lead">Things I build along the way.</p>
+write('projects/index.html', layout('Projects', `<h1>Projects</h1><p class="lead">Things built along the way.</p>
 <div class="projects">${projects.map(p => `<article class="proj"><h2>${esc(p.title)}</h2><p class="muted">${esc(p.status)} ${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</p><p>${esc(p.summary)}</p>${p.link ? `<p><a href="${esc(p.link)}">View project</a></p>` : ''}</article>`).join('') || '<p class="muted">No projects yet.</p>'}</div>`, '/projects'));
 
 // About
 write('about/index.html', layout('About', `<h1>About this challenge</h1><p class="lead">The 70-Day Robotics and Embedded AI Challenge. A public learning journal.</p>
 <div class="prose"><h2>Why this challenge exists</h2><p>Robotics is a real skill set, not a pile of tutorials. Building a foundation means understanding electronics, writing firmware, tuning control loops, and confronting failures honestly. This challenge does that in public. Seventy days will not make anyone an expert, but structured daily learning compounds in a way occasional reading does not.</p>
-<h2>How the daily process works</h2><ol><li><b>Study the concept.</b> One topic a day, with a short description.</li><li><b>Complete the practical tasks.</b> Wire it, flash it, run it, measure it.</li><li><b>Reflect honestly.</b> Writing the answer shows what I understood and what I only thought I understood.</li><li><b>Publish.</b> Each day gets written up here and shared online.</li></ol>
+<h2>How the daily process works</h2><ol><li><b>Study the concept.</b> One topic a day, with a short description.</li><li><b>Complete the practical tasks.</b> Wire it, flash it, run it, measure it.</li><li><b>Reflect honestly.</b> Writing the answer shows what was truly understood and what only felt understood.</li><li><b>Publish.</b> Each completed day is written up here and shared online.</li></ol>
 <h2>Why hardware matters</h2><p>Reading about PID control feels like understanding it. Watching a real motor oscillate because the gain is too high is understanding it. Every concept that can be demonstrated on hardware or in simulation is.</p>
 <h2>Progress and notes</h2><p>Every day page has a progress tracker and a notes box. Both are private and stored in your browser (localStorage), so they do not sync across devices. Download your notes now and then.</p></div>
 ${statsRow}
-<h2>Find me online</h2><ul><li><a href="${esc(S.links.substack)}">Substack</a>: articles and deep dives</li><li><a href="${esc(S.links.x)}">X</a>: daily thoughts and updates</li><li><a href="${esc(S.links.github)}">GitHub</a>: code and firmware</li></ul>`, '/about'));
+<h2>Find it online</h2><ul><li><a href="${esc(S.links.substack)}">Substack</a>: articles and deep dives</li><li><a href="${esc(S.links.x)}">X</a>: daily thoughts and updates</li><li><a href="${esc(S.links.github)}">GitHub</a>: code and firmware</li></ul>`, '/about'));
 
 // My Progress
 write('my-progress/index.html', layout('My Progress', `<h1>My Progress</h1><p class="lead">Private to this browser.</p>
