@@ -1,0 +1,58 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  branch: main
+media_folder: src/static/uploads
+public_folder: /uploads
+collections:
+  - name: days
+    label: Daily log
+    folder: content/days
+    create: true
+    extension: md
+    slug: "day-{{fields.day}}"
+    fields:
+      - {label: Day number, name: day, widget: number, value_type: int, min: 1}
+      - {label: Title, name: title, widget: string}
+      - {label: Date, name: date, widget: datetime, time_format: false}
+      - {label: Summary, name: summary, widget: text}
+      - {label: Tasks, name: tasks, widget: list, field: {label: Task, name: task, widget: string}}
+      - {label: Reflection question, name: reflection, widget: text, required: false}
+      - {label: Notes / write-up, name: body, widget: markdown}
+  - name: projects
+    label: Projects
+    folder: content/projects
+    create: true
+    extension: md
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Status, name: status, widget: select, options: [Planned, In progress, Done]}
+      - {label: Summary, name: summary, widget: text}
+      - {label: Tags, name: tags, widget: list, required: false}
+      - {label: Link, name: link, widget: string, required: false}
+      - {label: Details, name: body, widget: markdown, required: false}
+  - name: settings
+    label: Site settings
+    files:
+      - label: Settings and counts
+        name: settings
+        file: content/settings.json
+        fields:
+          - {label: Site name, name: siteName, widget: string}
+          - {label: Tagline, name: tagline, widget: string}
+          - {label: Your name, name: author, widget: string}
+          - {label: GoatCounter code (for reader count), name: counterCode, widget: string, required: false}
+          - label: Followers
+            name: followers
+            widget: object
+            fields:
+              - {label: Substack, name: substack, widget: number, value_type: int}
+              - {label: X, name: x, widget: number, value_type: int}
+              - {label: GitHub, name: github, widget: number, value_type: int}
+          - label: Links
+            name: links
+            widget: object
+            fields:
+              - {label: Substack URL, name: substack, widget: string}
+              - {label: X URL, name: x, widget: string}
+              - {label: GitHub URL, name: github, widget: string}
