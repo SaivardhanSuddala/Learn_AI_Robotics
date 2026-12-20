@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  repo: SaivardhanSuddala/Learn_AI_Robotics
   branch: main
 media_folder: src/static/uploads
 public_folder: /uploads
